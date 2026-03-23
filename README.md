@@ -1,24 +1,22 @@
 # Enhanced Firewall Simulator 🛡️
 
-**รายวิชา:** CS3443 ความมั่นคงทางไซเบอร์ (Cyber Security)
-
-โปรเจกต์นี้เป็นการจำลองการทำงานของ **Firewall** เพื่อศึกษาหลักการพื้นฐานด้านความปลอดภัยเครือข่าย (Network Security) โดยโปรแกรมจะจำลอง Traffic การรับส่งข้อมูล และทำการตรวจสอบแพ็กเก็ตเหล่านั้นตามกฎ (Rules) ที่ตั้งไว้ เพื่อตัดสินใจว่าจะ **"อนุญาต (Allow)"** หรือ **"บล็อก (Block)"**
+This project is a **Firewall simulation** designed to study the fundamental principles of Network Security. The program simulates data traffic and inspects these packets based on predefined Rules to decide whether to **"Allow"** or **"Block"** them
 
 ---
 
-## ภาพตัวอย่างโปรแกรม
+## (Program Output Screenshot Placeholder)
 
 ![Ex](https://github.com/user-attachments/assets/1a29cca0-c7bc-424b-8f66-80c9a3a3cce9)
 
-อันนี้จะแสดงบนTerminal
+Note: This will be displayed on the Terminal.
 
 <img width="528" height="162" alt="Screenshot 2026-01-29 095200" src="https://github.com/user-attachments/assets/3d2a150c-b414-4ed7-b08c-4b3560a42a3e" />
 
 ---
 
 ## 🙏 Credits
-โปรเจกต์นี้ได้รับการพัฒนาและดัดแปลงมาจาก Source Code ต้นฉบับของ **Laaguidi**
-ต้องขอขอบคุณเจ้าของผลงานสำหรับการแบ่งปัน Source Code เพื่อเป็นวิทยาทานในการศึกษา
+This project was developed and modified from the original source code by **Laaguidi**.
+We would like to express our gratitude to the author for sharing the source code as a valuable educational resource.
 
 🔗 **Original Source Code:** [Simple-Firewall-Python by Laaguidi](https://github.com/Laaguidi/Simple-Firewall-Python)
 
@@ -26,25 +24,25 @@
 
 ## 🧱 Firewall
 
-คือระบบรักษาความปลอดภัยของเครือข่ายคอมพิวเตอร์ที่ทำหน้าที่เป็น "ยามเฝ้าประตู" คอยตรวจสอบและควบคุมข้อมูลที่เข้าและออกจากเครือข่าย โดยตัดสินใจอนุญาตหรือบล็อกตามกฎความปลอดภัยที่ผู้ดูแลระบบกำหนดไว้
+is a computer network security system that acts as a "gatekeeper," monitoring and controlling incoming and outgoing network traffic. It decides whether to allow or block specific traffic based on a defined set of security rules established by the system administrator.
 
-### ✅ ประโยชน์ของ Firewall
-1.  **ป้องกันการเข้าถึงที่ไม่ได้รับอนุญาต:** กรองผู้ใช้งานหรือ IP ที่ไม่น่าไว้ใจออกจากระบบ
-2.  **ป้องกันการโจมตีทางไซเบอร์:** ช่วยลดความเสี่ยงจากการโจมตีรูปแบบต่างๆ เช่น DDoS Attack หรือ Port Scanning
-3.  **ตรวจสอบและบันทึกกิจกรรม:** เก็บข้อมูลการจราจรทางคอมพิวเตอร์ (Traffic Logs) เพื่อใช้ตรวจสอบย้อนหลังเมื่อเกิดเหตุการณ์ผิดปกติ
+### ✅ Benefits of a Firewall
+1.  **Prevents Unauthorized Access:** Filters out untrusted users or IP addresses from the system.
+2.  **Prevents Cyberattacks:** Helps mitigate risks from various types of attacks, such as DDoS Attacks or Port Scanning.
+3.  **Monitors and Logs Activities:** Stores network traffic data (Traffic Logs) for retrospective analysis when anomalous events occur.
 
-### ⚙️ หลักการทำงาน (Working Principle)
-ในโปรเจกต์นี้ใช้หลักการ **Packet Filtering** และ **Stateful Inspection** เบื้องต้น:
-1.  **Input:** รับ IP Address และ Port ที่พยายามเชื่อมต่อเข้ามา
-2.  **Process:** นำข้อมูลไปตรวจสอบกับ:
-    * **Rule Base:** กฎพื้นฐาน (IP/Port ไหนอนุญาตบ้าง)
-    * **Blacklist:** ตรวจสอบว่า IP อยู่ในบัญชีดำหรือไม่
-    * **Behavior Analysis:** ตรวจสอบพฤติกรรมความถี่ (Rate Limiting)
-3.  **Output:** ตัดสินใจ Allow/Block และบันทึกผลลง Log File
+### ⚙️ Working Principle
+This project utilizes basic **Packet Filtering** and **Stateful Inspection** principles:
+1.  **Input:** Receives the IP Address and Port attempting to connect.
+2.  **Process:** Inspects the data against:
+    * **Rule Base:** Basic rules defining which IPs/Ports are allowed.
+    * **Blacklist:** Checks if the IP is on the blacklist.
+    * **Behavior Analysis:** Analyzes frequency behavior (Rate Limiting).
+3.  **Output:** Decides whether to Allow/Block and records the result in a Log File.
 
 ---
 
-## 🛠️ เครื่องมือที่ใช้ (Tools)
+## 🛠️ Tools
 * **Language:**
   * Python 3.14.2
  
@@ -59,40 +57,34 @@
          
          * Python (Microsoft.com)
 
-* **GUI Library:**
-  
-  * Tkinter (สำหรับ Desktop Application)
-
-* **Core Libraries:** `socket`, `random`, `datetime`, `collections`
-
 ---
 
-## 🚀 สิ่งที่พัฒนาและปรับปรุง (Features & Improvements)
-โปรเจกต์นี้ได้นำโค้ดพื้นฐานมาพัฒนาต่อยอด โดยเพิ่มฟังก์ชันความปลอดภัยขั้นสูงเพื่อให้ใกล้เคียงกับการทำงานจริง ดังนี้:
+## 🚀 Features & Improvements
+This project builds upon the foundational code by adding advanced security features to closely simulate real-world operations:
 
-### 1. ระบบบันทึกข้อมูล (Enhanced Logging System)
-* **สิ่งที่ทำ:** เพิ่มฟังก์ชันการบันทึก Traffic ทั้งหมดลงไฟล์ และระบบ **Auto-clear Logs** 
-* **หลักการ:** บันทึก Traffic ทั้งหมดลงไฟล์ `firewall_log.txt` พร้อมระบุTimestamp , ระดับความรุนแรง และระบบ **Auto-clear Logs** ทุกครั้งที่เปิดโปรแกรมใหม่ เพื่อป้องกันข้อมูลซ้อนทับกันและทำให้อ่าน Log ล่าสุดได้ง่ายขึ้น
-* **ประโยชน์:** ช่วยให้ผู้ดูแลระบบสามารถตรวจสอบย้อนหลัง (Audit Trail) วิเคราะห์รูปแบบการโจมตี และใช้เป็นข้อมูลประกอบการแก้ไขปัญหาหรือเป็นหลักฐานทาง Digital Forensics ได้
+### 1. Enhanced Logging System
+* **What we did:** Added a function to log all traffic to a file and implemented an **Auto-clear Logs** 
+* **Principle:** Records all traffic into a `firewall_log.txt` file, including Timestamps and severity levels. The **Auto-clear Logs system** runs every time the program restarts to prevent data overlapping and make reading the latest logs easier.
+* **Benefit:** Enables administrators to conduct retrospective reviews (Audit Trail), analyze attack patterns, and use the data for troubleshooting or as evidence in Digital Forensics.
 
-### 2. ระบบป้องกันการโจมตี DDoS (Rate Limiting)
-* **สิ่งที่ทำ:** เพิ่มฟังก์ชัน `check_rate_limit()`
-* **หลักการ:** ตรวจสอบจำนวน Request จาก IP เดิมภายในช่วงเวลาที่กำหนด (เช่น ห้ามเกิน 2 ครั้งใน 10 วินาที) หากเกินจะถูกบล็อกทันที
-* **ประโยชน์:** ป้องกันการโจมตีแบบ Brute Force หรือ DDoS Flood
+### 2. DDoS (Rate Limiting)
+* **What we didำ:** Added the `check_rate_limit()` function.
+* **Principle:** Monitors the number of requests from the same IP within a specified timeframe (e.g., no more than 2 requests in 10 seconds). If the limit is exceeded, the IP is blocked immediately.
+* **Benefit:** Prevents Brute Force or DDoS Flood attacks.
 
-### 3. ระบบบัญชีดำ (Blacklist System)
+### 3. Blacklist System
 * **สิ่งที่ทำ:** เพิ่มฟังก์ชัน `is_blacklisted()` และตาราง Blacklist
 * **หลักการ:** บล็อก IP ที่มีประวัติไม่ดีทันที (เช่น Known Malicious IP) โดยไม่ต้องผ่านการตรวจสอบกฎอื่น เพื่อลดภาระของระบบ (Critical Block)
 * **ประโยชน์:** เพิ่มประสิทธิภาพการทำงาน (Performance Optimization) โดยการตัดการเชื่อมต่อจากภัยคุกคามที่รู้จักทันที ลดการใช้ทรัพยากร CPU ในการประมวลผลกฎอื่นๆ
 
-### 4. ส่วนติดต่อผู้ใช้กราฟิก (GUI Implementation)
-* **สิ่งที่ทำ:** ออกแบบหน้าจอด้วย `Tkinter`
-* **หลักการ:**
-    * หน้าจอแสดงผล Log แบบ Real-time (สีแยกตามสถานะ: เขียว=ผ่าน, เหลือง=บล็อก, แดง=อันตราย)
-    * ตารางแสดงรายการ Blacklist
-    * ปุ่ม Start/Stop ควบคุมการทำงาน
-    * จัดหน้าจอให้อยู่กึ่งกลางอัตโนมัติ
-* **ประโยชน์:** ช่วยให้ผู้ใช้งานมองเห็นภาพรวมของ Network Traffic ได้ชัดเจนและเข้าใจง่ายขึ้น (Data Visualization) ดีกว่าการอ่าน Text Log เพียงอย่างเดียว และควบคุมโปรแกรมได้สะดวกยิ่งขึ้น
+### 4. GUI Implementation
+* **What we did:** Designed a Graphical User Interface using `Tkinter`
+* **Principle:**
+    * Real-time Log display screen (color-coded by status: Green = Allowed, Yellow = Blocked, Red = Dangerous).
+    * Blacklist table display.
+    * Start/Stop buttons for operational control.
+    * Automatically centers the window on the screen.
+* **Benefit:** Allows users to see a clear and easily understandable overview of Network Traffic (Data Visualization)—which is much better than reading plain Text Logs—and provides more convenient program control.
 
 ---
 

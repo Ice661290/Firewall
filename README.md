@@ -68,14 +68,14 @@ This project builds upon the foundational code by adding advanced security featu
 * **Benefit:** Enables administrators to conduct retrospective reviews (Audit Trail), analyze attack patterns, and use the data for troubleshooting or as evidence in Digital Forensics.
 
 ### 2. DDoS (Rate Limiting)
-* **What we didำ:** Added the `check_rate_limit()` function.
+* **What we did:** Added the `check_rate_limit()` function.
 * **Principle:** Monitors the number of requests from the same IP within a specified timeframe (e.g., no more than 2 requests in 10 seconds). If the limit is exceeded, the IP is blocked immediately.
 * **Benefit:** Prevents Brute Force or DDoS Flood attacks.
 
 ### 3. Blacklist System
-* **สิ่งที่ทำ:** เพิ่มฟังก์ชัน `is_blacklisted()` และตาราง Blacklist
-* **หลักการ:** บล็อก IP ที่มีประวัติไม่ดีทันที (เช่น Known Malicious IP) โดยไม่ต้องผ่านการตรวจสอบกฎอื่น เพื่อลดภาระของระบบ (Critical Block)
-* **ประโยชน์:** เพิ่มประสิทธิภาพการทำงาน (Performance Optimization) โดยการตัดการเชื่อมต่อจากภัยคุกคามที่รู้จักทันที ลดการใช้ทรัพยากร CPU ในการประมวลผลกฎอื่นๆ
+* **What we did:** Added the `is_blacklisted()` function and a Blacklist table.
+* **Principle:** Instantly blocks IPs with a bad reputation (e.g., Known Malicious IPs) without passing them through other rule checks (Critical Block).
+* **Benefit:** Enhances Performance Optimization by immediately severing connections from known threats, reducing the CPU resources needed to process other rules.
 
 ### 4. GUI Implementation
 * **What we did:** Designed a Graphical User Interface using `Tkinter`
